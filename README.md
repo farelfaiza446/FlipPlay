@@ -11,6 +11,44 @@ FlipPlay adalah aplikasi untuk melihat katalog anime dan manga dalam satu tempat
 - Mengunggah cover media.
 - Mengelola media melalui Creator Studio untuk akun dengan role `creator`.
 
+## Cara Menggunakan Fitur
+
+Jalankan backend dan frontend mengikuti bagian [Menjalankan Aplikasi](#menjalankan-aplikasi), lalu buka alamat frontend yang ditampilkan Vite.
+
+### Menjelajahi Katalog
+
+1. Pada halaman utama, lihat daftar media yang dimuat dari API.
+2. Ketik judul pada kotak pencarian untuk mencari media. Gunakan tombol **Clear** untuk menghapus pencarian.
+3. Pilih tombol vibe seperti **High Energy**, **Melancholy**, **Binge Mode**, atau **Cozy Escapism** untuk menyaring katalog. Pilih **All Vibes** untuk menampilkan semuanya.
+4. Klik kartu media untuk melihat cover, tipe, vibe, tahun rilis, rating, dan sinopsis.
+
+### Membuat Akun, Login, dan Logout
+
+1. Klik **Daftar**, isi nama, email, password minimal 8 karakter, dan konfirmasi password, lalu pilih **Buat akun**. Akun baru otomatis memiliki role `user`.
+2. Untuk akun yang sudah terdaftar, klik **Masuk**, isi email dan password, lalu pilih **Masuk**.
+3. Setelah berhasil login, kamu akan kembali ke halaman katalog. Pilih **Keluar** di navigasi untuk mengakhiri sesi.
+
+### Menambahkan Media ke Koleksi
+
+1. Login ke akun FlipPlay.
+2. Buka detail media dari kartu katalog, lalu pilih **Tambahkan ke FlipShelf**.
+3. Pesan konfirmasi akan muncul saat media berhasil ditambahkan ke koleksi akun.
+
+Frontend saat ini menyediakan aksi untuk menambahkan media ke koleksi. Endpoint API untuk melihat dan menghapus koleksi tersedia pada tabel endpoint di bawah.
+
+### Mengelola Katalog sebagai Creator
+
+1. Login menggunakan akun dengan role `creator`. Akun demo yang tersedia:
+
+   - Email: `farel@gmail.com`
+   - Password: `12345678`
+
+2. Pilih **Creator Studio** dari navigasi. Link ini muncul untuk akun creator yang sudah login.
+3. Untuk menambahkan media, isi judul, format, dan vibe. Rating, tahun rilis, dan sinopsis bersifat opsional. Pilih file cover JPEG, PNG, atau WebP dengan ukuran maksimal 2 MB, lalu klik **Tambah media**.
+4. Pada daftar media, pilih **Edit** untuk mengubah data. Cover baru bersifat opsional saat mengedit. Klik **Simpan perubahan** untuk menyimpan, atau **Batal edit** untuk membatalkan.
+5. Pilih **Hapus** pada media yang ingin dihapus, lalu konfirmasi tindakan tersebut.
+6. Jika tersedia, klik **Tampilkan lainnya** untuk memuat item katalog berikutnya.
+
 ## Perjalanan Pengembangan Modul 1-6
 
 ### Modul 1: Dasar Struktur Web
