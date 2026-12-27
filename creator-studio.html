@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Creator Studio - FlipPlay</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@600;800&family=DM+Sans:wght@400;500;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/src/input.css">
+</head>
+<body class="min-h-screen bg-ink font-sans text-mist">
+  <header id="studioHeader" class="border-b border-white/10" hidden>
+    <nav class="mx-auto flex max-w-6xl items-center justify-between px-5 py-4">
+      <a href="/index.html" class="font-display text-2xl font-extrabold">Flip<span class="text-signal">Play</span></a>
+      <div class="flex items-center gap-4 text-sm">
+        <span id="creatorName" class="text-leaf"></span>
+        <button type="button" data-logout class="hover:text-signal">Keluar</button>
+      </div>
+    </nav>
+  </header>
+  <main class="mx-auto max-w-4xl px-5 py-10">
+    <p id="accessMessage" role="status" aria-live="polite" class="rounded-xl border border-signal/40 bg-night p-5 text-signal" hidden></p>
+    <section id="studioPanel" hidden>
+      <div class="mb-8">
+        <p class="text-sm font-bold uppercase tracking-wider text-leaf">Creator Studio</p>
+        <h1 class="mt-2 font-display text-3xl font-extrabold">Kelola katalog FlipPlay</h1>
+        <p class="mt-2 text-sm text-mist/70">Tambahkan media baru. Cover diunggah sebagai FormData dan URL-nya disediakan oleh API.</p>
+      </div>
+
+      <form id="mediaForm" class="space-y-5 rounded-3xl bg-night p-6 ring-1 ring-white/10 sm:p-8">
+        <div>
+          <label for="title" class="mb-1 block text-sm font-medium">Judul</label>
+          <input id="title" name="title" type="text" maxlength="255" required
+            class="w-full rounded-lg border border-white/20 bg-ink px-4 py-3 focus:border-leaf focus:outline-none focus:ring-2 focus:ring-leaf/50">
+          <p data-field-error="title" class="mt-1 min-h-5 text-sm text-signal"></p>
+        </div>
+        <div class="grid gap-5 sm:grid-cols-2">
+          <div>
+            <label for="type" class="mb-1 block text-sm font-medium">Format</label>
+            <select id="type" name="type" required class="w-full rounded-lg border border-white/20 bg-ink px-4 py-3">
+              <option value="">Pilih format</option>
+              <option value="anime">Anime</option>
+              <option value="manga">Manga</option>
+              <option value="light_novel">Light novel</option>
+            </select>
+            <p data-field-error="type" class="mt-1 min-h-5 text-sm text-signal"></p>
+          </div>
+          <div>
+            <label for="vibe" class="mb-1 block text-sm font-medium">Vibe</label>
+            <select id="vibe" name="vibe" required class="w-full rounded-lg border border-white/20 bg-ink px-4 py-3">
+              <option value="">Pilih vibe</option>
+              <option value="High-Energy">High-Energy</option>
+              <option value="Melancholy">Melancholy</option>
+              <option value="Binge-Mode">Binge-Mode</option>
+              <option value="Cozy-Escapism">Cozy-Escapism</option>
+            </select>
+            <p data-field-error="vibe" class="mt-1 min-h-5 text-sm text-signal"></p>
+          </div>
+        </div>
+        <div class="grid gap-5 sm:grid-cols-2">
+          <div>
+            <label for="rating" class="mb-1 block text-sm font-medium">Rating (opsional, 0-10)</label>
+            <input id="rating" name="rating" type="number" min="0" max="10" step="0.1"
+              class="w-full rounded-lg border border-white/20 bg-ink px-4 py-3">
+            <p data-field-error="rating" class="mt-1 min-h-5 text-sm text-signal"></p>
+          </div>
+          <div>
+            <label for="release_year" class="mb-1 block text-sm font-medium">Tahun rilis (opsional)</label>
+            <input id="release_year" name="release_year" type="number" min="1000" max="9999"
+              class="w-full rounded-lg border border-white/20 bg-ink px-4 py-3">
+            <p data-field-error="release_year" class="mt-1 min-h-5 text-sm text-signal"></p>
+          </div>
+        </div>
+        <div>
+          <label for="synopsis" class="mb-1 block text-sm font-medium">Sinopsis (opsional)</label>
+          <textarea id="synopsis" name="synopsis" rows="4"
+            class="w-full rounded-lg border border-white/20 bg-ink px-4 py-3 focus:border-leaf focus:outline-none focus:ring-2 focus:ring-leaf/50"></textarea>
+          <p data-field-error="synopsis" class="mt-1 min-h-5 text-sm text-signal"></p>
+        </div>
+        <div>
+          <label id="coverLabel" for="cover" class="mb-1 block text-sm font-medium">Cover (JPEG, PNG, atau WebP; maksimal 2 MB)</label>
+          <input id="cover" name="cover" type="file" accept="image/jpeg,image/png,image/webp" required
+            class="block w-full rounded-lg border border-white/20 bg-ink px-4 py-3 text-sm">
+          <p data-field-error="cover" class="mt-1 min-h-5 text-sm text-signal"></p>
+        </div>
+        <div class="flex flex-wrap gap-3">
+          <button type="submit" class="rounded-full bg-signal px-6 py-3 font-bold text-white hover:bg-signal/85 disabled:opacity-60">Tambah media</button>
+          <button id="cancelEdit" type="button" hidden class="rounded-full border border-white/20 px-6 py-3 font-bold text-mist hover:bg-white/10">Batal edit</button>
+        </div>
+        <p id="studioStatus" role="status" aria-live="polite" class="min-h-6 text-sm text-leaf"></p>
+      </form>
+
+      <section class="mt-12" aria-labelledby="creator-media-title">
+        <h2 id="creator-media-title" class="font-display text-2xl font-bold">Media katalog</h2>
+        <div id="creatorMediaList" class="mt-5 grid gap-3 sm:grid-cols-2"></div>
+        <button id="loadMoreMedia" type="button" hidden
+          class="mx-auto mt-5 rounded-lg border border-leaf px-4 py-2 text-sm font-bold text-leaf hover:bg-leaf hover:text-ink disabled:opacity-60">
+          Tampilkan lainnya
+        </button>
+      </section>
+    </section>
+  </main>
+  <script type="module" src="/src/creator-studio.js"></script>
+</body>
+</html>

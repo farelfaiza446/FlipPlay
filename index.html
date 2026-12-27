@@ -1,0 +1,301 @@
+<!DOCTYPE html>
+<html lang="id" class="scroll-smooth">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>FlipPlay – Watch it. Read it. One place.</title>
+  <meta name="description"
+    content="Jelajahi anime, drama, manga, dan light novel FlipPlay dari katalog API.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link
+    href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@600;800&family=DM+Sans:wght@400;500;700&display=swap"
+    rel="stylesheet">
+  <link rel="stylesheet" href="/src/input.css">
+</head>
+
+<body class="bg-ink text-mist font-sans antialiased">
+
+  <a href="#main"
+    class="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-50 focus:rounded focus:bg-leaf focus:px-4 focus:py-2 focus:text-ink">Skip
+    to content</a>
+
+  <header class="sticky top-0 z-40 border-b border-white/10 bg-ink/90 backdrop-blur">
+    <nav class="mx-auto flex max-w-6xl items-center justify-between px-5 py-4" aria-label="Main">
+      <a href="#" class="font-display text-2xl font-extrabold tracking-tight">Flip<span
+          class="text-signal">Play</span></a>
+      <ul class="hidden items-center gap-8 text-sm font-medium md:flex">
+        <li><a class="hover:text-leaf focus-visible:outline focus-visible:outline-2 focus-visible:outline-leaf"
+            href="#vibegrid">The Vibe Grid</a></li>
+        <li><a class="hover:text-leaf focus-visible:outline focus-visible:outline-2 focus-visible:outline-leaf"
+            href="#library">Formats</a></li>
+        <li><a class="hover:text-leaf focus-visible:outline focus-visible:outline-2 focus-visible:outline-leaf"
+            href="#features">Why FlipPlay</a></li>
+        <li data-guest-only><a class="hover:text-leaf" href="/login.html">Masuk</a></li>
+        <li data-guest-only><a href="/register.html"
+            class="rounded-full bg-signal px-5 py-2 font-bold text-white hover:bg-signal/85">Daftar</a></li>
+        <li data-auth-only hidden><span id="userGreeting" class="text-leaf"></span></li>
+        <li data-creator-only hidden><a href="/creator-studio.html" class="hover:text-leaf">Creator Studio</a></li>
+        <li data-auth-only hidden><button type="button" data-logout class="hover:text-signal">Keluar</button></li>
+      </ul>
+      <button id="menuBtn" type="button"
+        class="rounded p-2 md:hidden focus-visible:outline focus-visible:outline-2 focus-visible:outline-leaf"
+        aria-expanded="false" aria-controls="mobileMenu" aria-label="Open menu">
+        <svg class="h-6 w-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+          <path stroke-linecap="round" d="M4 7h16M4 12h16M4 17h16" />
+        </svg>
+      </button>
+    </nav>
+    <ul id="mobileMenu" class="hidden border-t border-white/10 px-5 pb-4 text-base font-medium md:hidden">
+      <li><a class="block py-3" href="#vibegrid">The Vibe Grid</a></li>
+      <li><a class="block py-3" href="#library">Formats</a></li>
+      <li><a class="block py-3" href="#features">Why FlipPlay</a></li>
+      <li data-guest-only><a class="block py-3" href="/login.html">Masuk</a></li>
+      <li data-guest-only><a class="block py-3" href="/register.html">Daftar</a></li>
+      <li data-creator-only hidden><a class="block py-3" href="/creator-studio.html">Creator Studio</a></li>
+      <li data-auth-only hidden><button type="button" data-logout class="py-3">Keluar</button></li>
+    </ul>
+  </header>
+
+  <main id="main">
+
+    <section class="relative overflow-hidden" aria-labelledby="hero-title">
+      <div class="mx-auto grid max-w-6xl items-center gap-12 px-5 py-16 md:py-24 lg:grid-cols-2">
+        <div>
+          <p class="mb-4 inline-block rounded-full border border-leaf/40 px-3 py-1 text-sm text-leaf">Katalog FlipPlay</p>
+          <h1 id="hero-title"
+            class="font-display text-5xl font-extrabold leading-[1.05] tracking-tight sm:text-6xl lg:text-7xl">
+            Watch the episode. Read the next chapter.
+          </h1>
+          <p class="mt-6 max-w-xl text-lg text-mist/80">
+            FlipPlay puts anime, dramas, manga and light novels in one app, so you can finish a story in whichever
+            format suits the moment.
+          </p>
+          <div class="mt-8 flex flex-wrap gap-3">
+            <a href="#vibegrid"
+              class="rounded-full bg-signal px-7 py-3 font-bold text-white hover:bg-signal/85 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-leaf">Explore
+              The Vibe Grid</a>
+            <a href="#library"
+              class="rounded-full border border-white/25 px-7 py-3 font-bold hover:border-leaf hover:text-leaf focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-leaf">Explore
+              Formats</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="vibegrid" class="relative py-16 md:py-24 border-t border-white/10" aria-labelledby="vibegrid-title">
+      <div class="pointer-events-none absolute inset-x-0 top-0 -z-10 h-72 bg-gradient-to-b from-leaf/10 to-transparent">
+      </div>
+
+      <div class="mx-auto max-w-6xl px-5">
+        <div class="flex flex-col md:flex-row md:items-end justify-between gap-6 pb-8 border-b border-white/10">
+          <div>
+            <div
+              class="inline-flex items-center gap-2 rounded-full border border-leaf/40 bg-leaf/10 px-3 py-1 text-xs font-semibold text-leaf tracking-wide">
+              <span class="inline-block h-2 w-2 rounded-full bg-leaf animate-ping"></span>
+              Katalog langsung • FlipPlay API
+            </div>
+            <h2 id="vibegrid-title" class="mt-4 font-display text-3xl font-extrabold tracking-tight sm:text-5xl">
+              The <span class="text-leaf">Vibe</span> Grid
+            </h2>
+            <p class="mt-2 max-w-xl text-base text-mist/75">
+              Telusuri judul, format, dan vibe dari katalog FlipPlay. Data dimuat langsung dari backend Laravel.
+            </p>
+          </div>
+        </div>
+
+        <div class="mt-8 space-y-6">
+
+          <div class="relative">
+            <label for="vibeSearch" class="sr-only">Search anime titles</label>
+            <div class="pointer-events-none absolute inset-y-0 left-0 flex items-center pl-4 text-mist/50">
+              <svg class="h-5 w-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round"
+                  d="M21 21l-5.197-5.197m0 0A7.5 7.5 0 105.196 5.196a7.5 7.5 0 0010.607 10.607z" />
+              </svg>
+            </div>
+            <input type="text" id="vibeSearch"
+              class="w-full rounded-2xl border border-white/15 bg-night/90 py-4 pl-12 pr-12 text-sm sm:text-base text-mist placeholder:text-mist/40 backdrop-blur focus:border-leaf focus:outline-none focus:ring-2 focus:ring-leaf/50 transition-all shadow-inner"
+              placeholder="Search by anime title in real time (e.g. Titan, One Piece, Hero, Note)..."
+              autocomplete="off">
+            <button id="clearSearch" type="button"
+              class="hidden absolute inset-y-0 right-0 flex items-center pr-4 text-mist/50 hover:text-mist focus:outline-none"
+              aria-label="Clear search input">
+              <svg class="h-5 w-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
+              </svg>
+            </button>
+          </div>
+
+          <div class="space-y-3">
+            <div class="flex items-center justify-between">
+              <span class="text-xs font-bold uppercase tracking-wider text-mist/60 flex items-center gap-1.5">
+                <svg class="h-3.5 w-3.5 text-signal" fill="currentColor" viewBox="0 0 20 20">
+                  <path d="M10 2a8 8 0 100 16 8 8 0 000-16zm0 14a6 6 0 110-12 6 6 0 010 12z" />
+                </svg>
+                Aura-Based Discovery
+              </span>
+              <span id="resultsCount" role="status" aria-live="polite" class="text-xs font-medium text-leaf">
+                Loading vibes...
+              </span>
+            </div>
+
+            <div id="auraButtons" class="flex flex-wrap gap-2.5" role="toolbar" aria-label="Aura Filter Options">
+              <button type="button" data-aura="all"
+                class="inline-flex items-center gap-2 rounded-full bg-leaf text-ink font-bold ring-2 ring-leaf/50 px-4 py-2 text-xs sm:text-sm transition-all focus-visible:outline focus-visible:outline-2 focus-visible:outline-leaf cursor-pointer">
+                <span>✨ All Vibes</span>
+                <span data-aura-count="all" class="rounded-full bg-ink/20 px-2 py-0.5 text-[11px] font-bold">...</span>
+              </button>
+
+              <button type="button" data-aura="high-energy"
+                class="inline-flex items-center gap-2 rounded-full bg-night text-mist/80 border border-white/15 px-4 py-2 text-xs sm:text-sm font-medium hover:border-leaf/50 hover:text-leaf transition-all focus-visible:outline focus-visible:outline-2 focus-visible:outline-leaf cursor-pointer">
+                <span>⚡ High Energy</span>
+                <span data-aura-count="high-energy"
+                  class="rounded-full bg-white/10 px-2 py-0.5 text-[11px] font-bold">...</span>
+              </button>
+
+              <button type="button" data-aura="melancholy"
+                class="inline-flex items-center gap-2 rounded-full bg-night text-mist/80 border border-white/15 px-4 py-2 text-xs sm:text-sm font-medium hover:border-leaf/50 hover:text-leaf transition-all focus-visible:outline focus-visible:outline-2 focus-visible:outline-leaf cursor-pointer">
+                <span>🌧️ Melancholy</span>
+                <span data-aura-count="melancholy"
+                  class="rounded-full bg-white/10 px-2 py-0.5 text-[11px] font-bold">...</span>
+              </button>
+
+              <button type="button" data-aura="binge-mode"
+                class="inline-flex items-center gap-2 rounded-full bg-night text-mist/80 border border-white/15 px-4 py-2 text-xs sm:text-sm font-medium hover:border-leaf/50 hover:text-leaf transition-all focus-visible:outline focus-visible:outline-2 focus-visible:outline-leaf cursor-pointer">
+                <span>🍿 Binge Mode</span>
+                <span data-aura-count="binge-mode"
+                  class="rounded-full bg-white/10 px-2 py-0.5 text-[11px] font-bold">...</span>
+              </button>
+
+              <button type="button" data-aura="cozy-escapism"
+                class="inline-flex items-center gap-2 rounded-full bg-night text-mist/80 border border-white/15 px-4 py-2 text-xs sm:text-sm font-medium hover:border-leaf/50 hover:text-leaf transition-all focus-visible:outline focus-visible:outline-2 focus-visible:outline-leaf cursor-pointer">
+                <span>🍵 Cozy Escapism</span>
+                <span data-aura-count="cozy-escapism"
+                  class="rounded-full bg-white/10 px-2 py-0.5 text-[11px] font-bold">...</span>
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <div id="cardsContainer" class="mt-10 grid gap-6 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4"
+          aria-live="polite">
+        </div>
+
+      </div>
+    </section>
+
+    <section id="library" class="bg-night py-16 md:py-24" aria-labelledby="library-title">
+      <div class="mx-auto max-w-6xl px-5">
+        <h2 id="library-title" class="font-display text-3xl font-extrabold sm:text-4xl">Four ways into every story</h2>
+        <p class="mt-3 max-w-2xl text-mist/75">Streaming and reading sit side by side, so there is no switching apps to
+          follow the story you love.</p>
+
+        <div class="mt-10 grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
+          <article class="rounded-2xl bg-ink p-6 ring-1 ring-white/10 border-t-4 border-signal">
+            <h3 class="font-display text-xl font-extrabold">Anime</h3>
+            <p class="mt-2 text-sm text-mist/75">Seasonal simulcasts and classic series in HD, with subtitles in
+              multiple languages.</p>
+          </article>
+          <article class="rounded-2xl bg-ink p-6 ring-1 ring-white/10 border-t-4 border-signal">
+            <h3 class="font-display text-xl font-extrabold">Dramas</h3>
+            <p class="mt-2 text-sm text-mist/75">Romance, thrillers and slice-of-life series from across Asia, new
+              episodes weekly.</p>
+          </article>
+          <article class="rounded-2xl bg-ink p-6 ring-1 ring-white/10 border-t-4 border-leaf">
+            <h3 class="font-display text-xl font-extrabold">Manga</h3>
+            <p class="mt-2 text-sm text-mist/75">Read chapter by chapter with a reader that fits panels to your screen.
+            </p>
+          </article>
+          <article class="rounded-2xl bg-ink p-6 ring-1 ring-white/10 border-t-4 border-leaf">
+            <h3 class="font-display text-xl font-extrabold">Light novels</h3>
+            <p class="mt-2 text-sm text-mist/75">Illustrated volumes with adjustable text size, spacing and night mode.
+            </p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section id="features" class="py-16 md:py-24" aria-labelledby="features-title">
+      <div class="mx-auto grid max-w-6xl gap-12 px-5 lg:grid-cols-5">
+        <header class="lg:col-span-2">
+          <h2 id="features-title" class="font-display text-3xl font-extrabold sm:text-4xl">Built so the story never
+            stops</h2>
+          <p class="mt-3 text-mist/75">Everything in FlipPlay is designed around following one story across formats.</p>
+        </header>
+        <ul class="grid gap-6 sm:grid-cols-2 lg:col-span-3">
+          <li class="border-l-2 border-signal pl-5">
+            <h3 class="font-bold">Flip between formats</h3>
+            <p class="mt-1 text-sm text-mist/75">Finished episode 12? Jump straight to the matching manga chapter.</p>
+          </li>
+          <li class="border-l-2 border-signal pl-5">
+            <h3 class="font-bold">One shelf for everything</h3>
+            <p class="mt-1 text-sm text-mist/75">Your watchlist and reading list live together and sync on every device.
+            </p>
+          </li>
+          <li class="border-l-2 border-leaf pl-5">
+            <h3 class="font-bold">Works on any screen</h3>
+            <p class="mt-1 text-sm text-mist/75">Watch on a TV browser, read on a phone, switch to a tablet. It adapts.
+            </p>
+          </li>
+          <li class="border-l-2 border-leaf pl-5">
+            <h3 class="font-bold">Picks that fit you</h3>
+            <p class="mt-1 text-sm text-mist/75">Recommendations draw on what you watch and read, not just one or the
+              other.</p>
+          </li>
+        </ul>
+      </div>
+    </section>
+
+    <section id="account" class="bg-night py-16 md:py-24" aria-labelledby="account-title">
+      <div class="mx-auto max-w-6xl px-5 text-center">
+        <h2 id="account-title" class="font-display text-3xl font-extrabold sm:text-4xl">Mulai gunakan FlipPlay</h2>
+        <p class="mx-auto mt-3 max-w-xl text-mist/75">Daftar sebagai user untuk menjelajahi katalog, atau masuk dengan akun creator untuk mengelola media.</p>
+        <p id="sessionStatus" role="status" aria-live="polite" class="mt-4 min-h-6 text-sm text-signal"></p>
+        <div class="mt-5 flex justify-center gap-3">
+          <a href="/register.html" class="rounded-full bg-signal px-6 py-3 font-bold text-white hover:bg-signal/85">Buat akun</a>
+          <a href="/login.html" class="rounded-full border border-white/25 px-6 py-3 font-bold hover:border-leaf hover:text-leaf">Masuk</a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="border-t border-white/10 py-10">
+    <div
+      class="mx-auto flex max-w-6xl flex-col gap-6 px-5 text-sm text-mist/70 md:flex-row md:items-center md:justify-between">
+      <div>
+        <p class="font-display text-lg font-extrabold text-mist">Flip<span class="text-signal">Play</span></p>
+        <p class="mt-1">Anime, dramas, manga and light novels in one place.</p>
+      </div>
+      <nav aria-label="Footer">
+        <ul class="flex flex-wrap gap-x-6 gap-y-2">
+          <li><a class="hover:text-leaf" href="#library">Library</a></li>
+          <li><a class="hover:text-leaf" href="#features">Why FlipPlay</a></li>
+          <li><a class="hover:text-leaf" href="/login.html">Masuk</a></li>
+          <li><a class="hover:text-leaf" href="mailto:hello@flipplay.example">Contact</a></li>
+        </ul>
+      </nav>
+      <p><small>&copy; 2026 FlipPlay. All rights reserved.</small></p>
+    </div>
+  </footer>
+
+  <div id="vibeModal"
+    class="fixed inset-0 z-50 hidden items-center justify-center bg-black/80 backdrop-blur-sm p-4 overflow-y-auto"
+    role="dialog" aria-modal="true" aria-labelledby="modalContent">
+    <div class="relative w-full max-w-2xl rounded-3xl bg-night p-6 sm:p-8 border border-white/15 shadow-2xl my-8">
+      <button id="closeModal"
+        class="absolute top-4 right-4 rounded-full p-2 text-mist/60 hover:text-mist hover:bg-white/10 transition-colors focus-visible:outline focus-visible:outline-2 focus-visible:outline-leaf cursor-pointer"
+        aria-label="Close modal">
+        <svg class="h-6 w-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
+        </svg>
+      </button>
+      <div id="modalContent"></div>
+    </div>
+  </div>
+
+  <script type="module" src="/src/home.js"></script>
+</body>
+
+</html>

@@ -1,0 +1,499 @@
+{
+	"info": {
+		"_postman_id": "flipplay-rest-api-collection",
+		"name": "FlipPlay REST API - Laravel 12",
+		"description": "Dokumentasi dan pengujian lengkap FlipPlay REST API (CRUD Media, Relasi Many-to-Many User Collection, Form Request Validation, & API Resources). Meliputi Happy Path dan Failure Path.",
+		"schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+	},
+	"item": [
+		{
+			"name": "1. Media (Standard CRUD)",
+			"item": [
+				{
+					"name": "1.1 List All Media [Happy Path - 200]",
+					"request": {
+						"method": "GET",
+						"header": [
+							{
+								"key": "Accept",
+								"value": "application/json"
+							}
+						],
+						"url": {
+							"raw": "{{base_url}}/api/media",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"api",
+								"media"
+							]
+						},
+						"description": "Menampilkan seluruh daftar media yang tersedia di FlipPlay dengan pagination dan relasi users yang dimuat konsisten lewat MediaResource."
+					},
+					"response": []
+				},
+				{
+					"name": "1.2 Search Media by Title [Happy Path - 200]",
+					"request": {
+						"method": "GET",
+						"header": [
+							{
+								"key": "Accept",
+								"value": "application/json"
+							}
+						],
+						"url": {
+							"raw": "{{base_url}}/api/media?title=Frieren",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"api",
+								"media"
+							],
+							"query": [
+								{
+									"key": "title",
+									"value": "Frieren",
+									"description": "Kata kunci pencarian judul (query filter)"
+								}
+							]
+						},
+						"description": "Mencari media berdasarkan filter query string title (contoh: 'Frieren')."
+					},
+					"response": []
+				},
+				{
+					"name": "1.3 Filter Media by Vibe [Happy Path - 200]",
+					"request": {
+						"method": "GET",
+						"header": [
+							{
+								"key": "Accept",
+								"value": "application/json"
+							}
+						],
+						"url": {
+							"raw": "{{base_url}}/api/media?vibe=High-Energy",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"api",
+								"media"
+							],
+							"query": [
+								{
+									"key": "vibe",
+									"value": "High-Energy",
+									"description": "Filter The Vibe Grid (High-Energy, Melancholy, Cozy-Escapism, Binge-Mode)"
+								}
+							]
+						},
+						"description": "Memfilter katalog media berdasarkan mood emosional The Vibe Grid."
+					},
+					"response": []
+				},
+				{
+					"name": "1.4 Get Media Details with Users [Happy Path - 200]",
+					"request": {
+						"method": "GET",
+						"header": [
+							{
+								"key": "Accept",
+								"value": "application/json"
+							}
+						],
+						"url": {
+							"raw": "{{base_url}}/api/media/1",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"api",
+								"media",
+								"1"
+							]
+						},
+						"description": "Menampilkan detail satu media beserta daftar pengguna yang menambahkan media tersebut ke koleksi mereka (eager loading relasi users)."
+					},
+					"response": []
+				},
+				{
+					"name": "1.5 Get Non-Existent Media [Failure Path - 404]",
+					"request": {
+						"method": "GET",
+						"header": [
+							{
+								"key": "Accept",
+								"value": "application/json"
+							}
+						],
+						"url": {
+							"raw": "{{base_url}}/api/media/99999",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"api",
+								"media",
+								"99999"
+							]
+						},
+						"description": "Mencari ID media yang tidak ada di database, menghasilkan 404 Not Found."
+					},
+					"response": []
+				},
+				{
+					"name": "1.6 Create Media [Happy Path - 201]",
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "Accept",
+								"value": "application/json"
+							},
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n    \"title\": \"Jujutsu Kaisen Season 2\",\n    \"type\": \"anime\",\n    \"vibe\": \"High-Energy\",\n    \"rating\": 8.9,\n    \"synopsis\": \"The past of Satoru Gojo and Suguru Geto during their days at Tokyo Jujutsu High.\",\n    \"release_year\": 2023\n}"
+						},
+						"url": {
+							"raw": "{{base_url}}/api/media",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"api",
+								"media"
+							]
+						},
+						"description": "Menambahkan media baru ke sistem dengan validasi StoreMediaRequest yang valid. Mengembalikan HTTP 201 Created."
+					},
+					"response": []
+				},
+				{
+					"name": "1.7 Create Media - Empty Title [Failure Path - 422]",
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "Accept",
+								"value": "application/json"
+							},
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n    \"title\": \"\",\n    \"type\": \"anime\",\n    \"vibe\": \"High-Energy\"\n}"
+						},
+						"url": {
+							"raw": "{{base_url}}/api/media",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"api",
+								"media"
+							]
+						},
+						"description": "Pengujian validasi: Mengirim judul kosong menghasilkan 422 Unprocessable Content dengan pesan 'Judul media wajib diisi.'"
+					},
+					"response": []
+				},
+				{
+					"name": "1.8 Create Media - Duplicate Title [Failure Path - 422]",
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "Accept",
+								"value": "application/json"
+							},
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n    \"title\": \"Attack on Titan: The Final Season\",\n    \"type\": \"anime\",\n    \"vibe\": \"High-Energy\"\n}"
+						},
+						"url": {
+							"raw": "{{base_url}}/api/media",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"api",
+								"media"
+							]
+						},
+						"description": "Pengujian validasi unik: Mengirim judul yang sudah ada di database menghasilkan 422 Unprocessable Content dengan pesan 'Judul media sudah terdaftar di sistem.'"
+					},
+					"response": []
+				},
+				{
+					"name": "1.9 Update Media [Happy Path - 200]",
+					"request": {
+						"method": "PATCH",
+						"header": [
+							{
+								"key": "Accept",
+								"value": "application/json"
+							},
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n    \"rating\": 9.5,\n    \"vibe\": \"Binge-Mode\"\n}"
+						},
+						"url": {
+							"raw": "{{base_url}}/api/media/1",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"api",
+								"media",
+								"1"
+							]
+						},
+						"description": "Memperbarui sebagian atribut media yang ada menggunakan UpdateMediaRequest. Mengembalikan HTTP 200 OK."
+					},
+					"response": []
+				},
+				{
+					"name": "1.10 Delete Media [Happy Path - 200]",
+					"request": {
+						"method": "DELETE",
+						"header": [
+							{
+								"key": "Accept",
+								"value": "application/json"
+							}
+						],
+						"url": {
+							"raw": "{{base_url}}/api/media/8",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"api",
+								"media",
+								"8"
+							]
+						},
+						"description": "Menghapus media dari sistem beserta relasi pivot secara cascade. Mengembalikan pesan sukses."
+					},
+					"response": []
+				}
+			]
+		},
+		{
+			"name": "2. User Collection (Custom Actions / Relationships)",
+			"item": [
+				{
+					"name": "2.1 Get User Collection [Happy Path - 200]",
+					"request": {
+						"method": "GET",
+						"header": [
+							{
+								"key": "Accept",
+								"value": "application/json"
+							}
+						],
+						"url": {
+							"raw": "{{base_url}}/api/users/1/collection",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"api",
+								"users",
+								"1",
+								"collection"
+							]
+						},
+						"description": "Menampilkan seluruh daftar media yang dikoleksi oleh pengguna #1 (Arima Kousei) lengkap dengan data pivot (status, notes, added_at)."
+					},
+					"response": []
+				},
+				{
+					"name": "2.2 Add Media to Collection [Happy Path - 201]",
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "Accept",
+								"value": "application/json"
+							},
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n    \"media_id\": 5,\n    \"status\": \"watching\",\n    \"notes\": \"Hype episode 1!\"\n}"
+						},
+						"url": {
+							"raw": "{{base_url}}/api/users/1/collection",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"api",
+								"users",
+								"1",
+								"collection"
+							]
+						},
+						"description": "Menambahkan media #5 (Solo Leveling) ke koleksi pengguna #1 menggunakan method attach pada relasi belongsToMany. Mengembalikan HTTP 201 Created."
+					},
+					"response": []
+				},
+				{
+					"name": "2.3 Add Duplicate Media to Collection [Failure Path - 422]",
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "Accept",
+								"value": "application/json"
+							},
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n    \"media_id\": 1\n}"
+						},
+						"url": {
+							"raw": "{{base_url}}/api/users/1/collection",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"api",
+								"users",
+								"1",
+								"collection"
+							]
+						},
+						"description": "Pengujian pencegahan duplikasi: Mencoba menambahkan media yang sudah ada di koleksi pengguna menghasilkan 422 Unprocessable Content dengan pesan 'Media ini sudah ada dalam koleksi pengguna.'"
+					},
+					"response": []
+				},
+				{
+					"name": "2.4 Add Non-Existent Media [Failure Path - 422]",
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "Accept",
+								"value": "application/json"
+							},
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n    \"media_id\": 99999\n}"
+						},
+						"url": {
+							"raw": "{{base_url}}/api/users/1/collection",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"api",
+								"users",
+								"1",
+								"collection"
+							]
+						},
+						"description": "Pengujian exists rule: Mengirim media_id yang tidak ada di tabel media menghasilkan error validasi 422."
+					},
+					"response": []
+				},
+				{
+					"name": "2.5 Remove Media from Collection [Happy Path - 200]",
+					"request": {
+						"method": "DELETE",
+						"header": [
+							{
+								"key": "Accept",
+								"value": "application/json"
+							}
+						],
+						"url": {
+							"raw": "{{base_url}}/api/users/1/collection/1",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"api",
+								"users",
+								"1",
+								"collection",
+								"1"
+							]
+						},
+						"description": "Menghapus media #1 dari koleksi pengguna #1 menggunakan detach pada relasi belongsToMany. Mengembalikan HTTP 200 OK."
+					},
+					"response": []
+				},
+				{
+					"name": "2.6 Remove Media Not in Collection [Failure Path - 404]",
+					"request": {
+						"method": "DELETE",
+						"header": [
+							{
+								"key": "Accept",
+								"value": "application/json"
+							}
+						],
+						"url": {
+							"raw": "{{base_url}}/api/users/1/collection/99",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"api",
+								"users",
+								"1",
+								"collection",
+								"99"
+							]
+						},
+						"description": "Mencoba menghapus media yang tidak ada di koleksi pengguna menghasilkan 404 Not Found dengan pesan 'Media tidak ditemukan di dalam koleksi pengguna ini.'"
+					},
+					"response": []
+				}
+			]
+		}
+	],
+	"variable": [
+		{
+			"key": "base_url",
+			"value": "http://127.0.0.1:8000",
+			"type": "string"
+		}
+	]
+}
