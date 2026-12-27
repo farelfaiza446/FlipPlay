@@ -169,18 +169,4 @@ php artisan test
 ```
 **Hasil:** `23 passed (209 assertions)` 100% hijau.
 
----
 
-## 📤 Langkah Push ke Repository GitHub
-
-Untuk mengunggah proyek ini ke GitHub Anda, jalankan perintah berikut di terminal:
-
-```bash
-git init
-git add .
-git commit -m "feat: complete FlipPlay REST API with Laravel 12, Eloquent relationships, validation, and Postman collection"
-git branch -M main
-git remote add origin https://github.com/<USERNAME-ANDA>/<NAMA-REPO-ANDA>.git
-git push -u origin main
-```
-*(Ganti `<USERNAME-ANDA>` dan `<NAMA-REPO-ANDA>` dengan URL repository GitHub Anda)*.
